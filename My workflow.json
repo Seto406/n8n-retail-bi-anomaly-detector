@@ -1,0 +1,144 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "42a42200-c3d3-4ea1-b492-25c708458ca2",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "http://127.0.0.1:8000/analyze",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "39e89148-319d-4916-9b39-c467bd8a080a",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "6e05c43a-2d49-48b3-9b37-2d70ff6c0b8d",
+              "leftValue": "={{ $json.anomaly_count }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "e5fdfd3c-098a-4e7b-bfac-98f5c5eeb61e",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "74d1afa7-7abc-4104-9e97-65a3dd6e4aa4",
+              "name": "alert_title",
+              "value": "Retail BI Anomaly Alert",
+              "type": "string"
+            },
+            {
+              "id": "14425d21-3f08-4412-ade1-88dabefe6291",
+              "name": "anomaly_count",
+              "value": "={{ $json.anomaly_count }}",
+              "type": "number"
+            },
+            {
+              "id": "e343a699-94d5-4800-af50-b73d6b63471d",
+              "name": "alert_summary",
+              "value": "={{ \"Detected \" + $json.anomaly_count + \" anomalies on \" + $json.latest_date + \" (revenue: \" + $json.total_revenue + \", avg margin: \" + $json.avg_margin_pct + \"%).\" }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        624,
+        -82.5
+      ],
+      "id": "ada286fa-5f46-4fa9-a8c6-ba7dcbabc0e4",
+      "name": "Edit Fields"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "757f1032-7d44-4442-b021-c751d1d2939a",
+  "meta": {
+    "instanceId": "2075f2bf8441a07cc4d0798cce9354d0b3718ce703d37b09e7ddab38319aa9d7"
+  },
+  "id": "ZVEm2IR7c9atZ5X6",
+  "tags": []
+}
