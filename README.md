@@ -1,8 +1,3 @@
-Here is a portfolio-ready `README.md` tailored directly to your `n8n-retail-bi-anomaly-detector` repository, matching your exact node names, endpoint, and verified test output.
-
-### 1. Copy-Paste `README.md`
-
-```markdown
 # Retail BI & POS Anomaly Detection Pipeline
 
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
@@ -45,8 +40,6 @@ This pipeline automates daily POS health audits:
   • alert_title
   • anomaly_count
   • alert_summary
-
-```
 
 ### Node Breakdown
 
