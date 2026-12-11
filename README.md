@@ -1,3 +1,9 @@
+## 🎥 Project Walkthrough & Live Demo
+
+[![Automated Retail POS Anomaly Detection with n8n & Python FastAPI](https://img.youtube.com/vi/Z1QkWYoiZVE/maxresdefault.jpg)](https://youtu.be/Z1QkWYoiZVE)
+
+> *Click the thumbnail above to watch the 2-minute walkthrough on YouTube (`https://youtu.be/Z1QkWYoiZVE`).*
+
 # Retail BI & POS Anomaly Detection Pipeline
 
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
